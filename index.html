@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shahid ❤️ Muzaika</title>
+
+    <style>
+        body {
+            margin: 0;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        h1 {
+            margin-top: 120px;
+            font-size: 45px;
+            color: white;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 22px;
+            margin: 20px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yesBtn {
+            background-color: #28a745;
+            color: white;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+        }
+
+        #noBtn {
+            background-color: #dc3545;
+            color: white;
+            position: absolute;
+        }
+
+        #finalScreen {
+            display: none;
+            margin-top: 80px;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        #finalScreen h2 {
+            font-size: 50px;
+            color: white;
+        }
+
+        #finalScreen img {
+            width: 350px;
+            margin-top: 20px;
+            border-radius: 20px;
+            box-shadow: 0px 0px 30px pink;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: absolute;
+            color: red;
+            font-size: 24px;
+            animation: float 5s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh); opacity: 1; }
+            100% { transform: translateY(-10vh); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 id="question">Muzaika ❤️<br>Will You Marry Me? 💍</h1>
+
+    <button class="btn" id="yesBtn">Yes ❤️</button>
+    <button class="btn" id="noBtn">No 😢</button>
+
+    <div id="finalScreen">
+        <h2>Shahid ❤️ Muzaika<br>Forever 💍✨</h2>
+        <img src="C:\Users\HP\Documents\WhatsApp Image 2026-01-29 at 3.56.16 PM.jpeg">
+    </div>
+
+    <!-- Romantic Background Music -->
+    <audio id="music" loop>
+        <source src="romantic.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const noBtn = document.getElementById("noBtn");
+        const yesBtn = document.getElementById("yesBtn");
+        const question = document.getElementById("question");
+        const finalScreen = document.getElementById("finalScreen");
+        const music = document.getElementById("music");
+
+        // Move No button randomly
+        noBtn.addEventListener("mouseover", function() {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        });
+
+        // When Yes is clicked
+        yesBtn.addEventListener("click", function() {
+            question.style.display = "none";
+            yesBtn.style.display = "none";
+            noBtn.style.display = "none";
+            finalScreen.style.display = "block";
+            music.play();
+
+            // Create floating hearts
+            setInterval(() => {
+                const heart = document.createElement("div");
+                heart.classList.add("heart");
+                heart.innerHTML = "❤️";
+                heart.style.left = Math.random() * window.innerWidth + "px";
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+
+            }, 300);
+        });
+    </script>
+
+</body>
+</html>
